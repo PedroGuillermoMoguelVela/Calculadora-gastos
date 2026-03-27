@@ -8,9 +8,9 @@ const initialState = {
     error: null
 }
 
-//URL de la API
-// En GlobalState.js:
-const API_URL = '/api/gastos';
+// URL de la API en Producción (Render)
+// Pedro: He puesto el link que sacamos de tu captura de Render
+const API_URL = 'https://calculadora-backend-ct1h.onrender.com/api/gastos';
 
 
 //Creamos el contexto
@@ -59,6 +59,8 @@ export const GlobalProvider = ({children}) => {
 
             const data = await response.json()
 
+            // Pedro: Es importante que el payload sea data.data o data 
+            // dependiendo de cómo lo envíe tu backend, pero así debería funcionar
             dispatch({
                 type: 'ADD_MOVIMIENTO',
                 payload: data
@@ -73,7 +75,7 @@ export const GlobalProvider = ({children}) => {
 
     async function deleteMovimiento(id) {
         try {
-            const response = await fetch(`${API_URL}/${id}`, {
+            await fetch(`${API_URL}/${id}`, {
                 method: 'DELETE'
             })
 
